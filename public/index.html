@@ -520,7 +520,7 @@ body[data-body="3"] .qa{overflow:visible}
   .pt,.ct{flex:none}
   .pp-ic{width:56px;right:14px;top:14px}
   .scene{height:400px}
-  .scene-in{transform:scale(.66)}
+  .scene-in{transform:scale(.6)}
   .tl,.flow,.plans,.tcards,.faq,.creds{grid-template-columns:minmax(0,1fr)}
   .banner{grid-template-columns:minmax(0,1fr)}
   .banner .bigic{width:110px;justify-self:end;margin-top:-20px}
@@ -1207,6 +1207,7 @@ body,body[data-font="3"]{--disp:'Caveat','Caveat Backup','Noteworthy','Chalkboar
  .foot nav{gap:10px 18px}
 }
 @media(max-width:640px){.fact>div{min-width:0;overflow-wrap:anywhere}.fact b{overflow-wrap:anywhere}.head,.head .h2,.js .wsplit .w8{min-width:0;max-width:100%;overflow-wrap:anywhere}.head .acc{white-space:normal}.totop .rg{max-width:100%;max-height:100%}}
+@media(max-width:360px){.scene-in{transform:scale(.54)}}
 @media(max-width:360px){.fact{gap:12px;padding:18px 16px}.fact .icw{width:48px}.fact b{font-size:30px}.nav-in{gap:5px}.nav-r{gap:4px}.header-contacts{gap:4px}.nlogo .lg{font-size:23px}.brand-name{font-size:44px}}
 
 </style>
@@ -1700,10 +1701,9 @@ body,body[data-font="3"]{--disp:'Caveat','Caveat Backup','Noteworthy','Chalkboar
       if(el.dataset.scrub==='pin'){
         if(isPinned(el)){p=clamp(-r.top/(r.height-vh))}
         else{
-          if(tweened[el.dataset.fx]!==undefined)return;
-          if(r.top<vh*.7&&r.bottom>0){tweened[el.dataset.fx]=0;var t0=performance.now();(function step(t){var k=clamp((t-t0)/2600);fx(k,el);if(k<1)requestAnimationFrame(step)})(t0)}
-          else fx(0,el);
-          return;
+          /* not pinned (phones, short screens): turn the pages while the book itself scrolls through the screen */
+          var sr=(el.querySelector('.scene')||el).getBoundingClientRect();
+          p=clamp((vh*.9-sr.top)/(vh*.7));
         }
       } else { p=clamp((vh*.92-r.top)/(vh*.65)); }
       fx(p,el);
